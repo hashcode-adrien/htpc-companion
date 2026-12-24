@@ -1,0 +1,22 @@
+# HTPC remote: Dashboard > Edit > Add card > Manual, paste this.
+type: vertical-stack
+cards:
+  - type: grid
+    columns: 2
+    square: false
+    cards:
+      - { type: button, entity: script.htpc_watch_movie, name: Watch a movie, tap_action: { action: perform-action, perform_action: script.htpc_watch_movie } }
+      - { type: button, entity: script.htpc_play_on_tv, name: Play on TV, tap_action: { action: perform-action, perform_action: script.htpc_play_on_tv } }
+  - type: grid
+    columns: 3
+    square: false
+    cards:
+      - { type: button, icon: mdi:keyboard-return, name: Back, tap_action: { action: perform-action, perform_action: script.htpc_back } }
+      - { type: button, icon: mdi:arrow-up, name: Up, tap_action: { action: perform-action, perform_action: script.htpc_up } }
+      - { type: button, icon: mdi:play-pause, name: Play/Pause, tap_action: { action: perform-action, perform_action: script.htpc_play_pause } }
+      - { type: button, icon: mdi:arrow-left, name: Left, tap_action: { action: perform-action, perform_action: script.htpc_left } }
+      - { type: button, icon: mdi:checkbox-blank-circle-outline, name: OK, tap_action: { action: perform-action, perform_action: script.htpc_enter } }
+      - { type: button, icon: mdi:arrow-right, name: Right, tap_action: { action: perform-action, perform_action: script.htpc_right } }
+      - { type: button, icon: mdi:monitor, name: Desktop, tap_action: { action: perform-action, perform_action: script.htpc_desktop } }
+      - { type: button, icon: mdi:arrow-down, name: Down, tap_action: { action: perform-action, perform_action: script.htpc_down } }
+      - { type: button, icon: mdi:lock-open-variant, name: Unlock, tap_action: { action: perform-action, perform_action: rest_command.htpc_unlock_arm } }

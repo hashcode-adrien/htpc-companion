@@ -1,0 +1,68 @@
+{
+  "HtpcUser": "HTPC",
+
+  "Kiosk": {
+    "Enabled": true,
+    "DefaultMode": "plex",
+    "HideTaskbar": true,
+    "Apps": {
+      "plex": {
+        "Processes": [ "Plex HTPC" ],
+        "Launch": "C:\\Program Files\\Plex\\Plex HTPC\\Plex HTPC.exe",
+        "PlexHtpc": true
+      },
+      "steam": {
+        "Processes": [ "steam", "steamwebhelper" ],
+        "Launch": "steam://open/bigpicture"
+      }
+    }
+  },
+
+  "Plex": {
+    "DisableScreensaver": true,
+    "AudioDeviceNameMatch": "",
+    "PreferredAudioDeviceIds": [],
+    "AudioDeviceKind": 2,
+    "AudioWaitSeconds": 30
+  },
+
+  "Output": {
+    "Type": "audio",
+    "AudioDeviceNameMatch": "",
+    "OnAudioDeviceIds": [],
+    "Host": "",
+    "Port": 23
+  },
+
+  "Screensaver": {
+    "Enabled": true,
+    "Mode": "hdr",
+    "WindowsHdr": "on",
+    "TimeoutSeconds": 300,
+    "HdrVideoFolder": "C:\\ProgramData\\HtpcCompanion\\aerial-hdr",
+    "AerialVersion": "v2.0.2",
+    "AerialSha256": "1C52435CD89B5461BBAEEB15016413577C7B675E079C59A3175DEB86E1A1B044",
+    "ProcessName": "Aerial*"
+  },
+
+  "Power": {
+    "Enabled": true,
+    "NoLockOnDisplayOff": true,
+    "DisplayOffMinutes": 0
+  },
+
+  "Unlock": {
+    "Enabled": true,
+    "HomeAssistantIp": "192.168.1.10",
+    "ApiPort": 5098,
+    "ArmSeconds": 60,
+    "DisconnectOtherSessions": true
+  },
+
+  "SystemBridge": {
+    "Enabled": false,
+    "Port": 9170,
+    "ExePath": "C:\\Program Files\\System Bridge\\system-bridge.exe",
+    "HomeAssistantUrl": ""
+  }
+}

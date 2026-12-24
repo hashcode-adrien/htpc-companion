@@ -1,0 +1,11 @@
+bin/
+obj/
+dist/
+config.json
+*.user
+.vs/
+config.json.*
+secrets/
+secrets.yaml
+secrets.json
+*.log

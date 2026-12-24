@@ -1,0 +1,131 @@
+# HTPC Companion - Home Assistant package.
+# 1. configuration.yaml:   homeassistant: { packages: !include_dir_named packages }
+# 2. Copy this file to /config/packages/ and add the secrets of secrets.example.yaml to secrets.yaml.
+# 3. Edit script.htpc_av_on for your TV / AV receiver (optional), then restart Home Assistant.
+# Requires the System Bridge integration connected to the System Bridge running in the HTPC session.
+
+rest_command:
+  htpc_unlock_arm:
+    url: !secret htpc_unlock_arm_url
+    method: post
+    headers:
+      X-Api-Key: !secret htpc_unlock_api_key
+    timeout: 10
+  htpc_unlock_disarm:
+    url: !secret htpc_unlock_disarm_url
+    method: post
+    headers:
+      X-Api-Key: !secret htpc_unlock_api_key
+    timeout: 10
+
+script:
+  htpc_watch_movie:
+    alias: Watch a movie
+    icon: mdi:movie-open
+    description: Unlocks the HTPC session if needed, wakes the display, turns the AV gear on, starts Plex HTPC full screen.
+    mode: single
+    sequence:
+      - action: system_bridge.open_path            # launch request for Plex (the kiosk starts it once unlocked)
+        data:
+          bridge: !secret htpc_bridge_id
+          path: C:\ProgramData\HtpcCompanion\ha\Mode-plex.vbs
+        continue_on_error: true
+      - action: rest_command.htpc_unlock_arm       # no-op when the session is already unlocked
+        continue_on_error: true
+      - action: script.htpc_av_on
+      - action: system_bridge.open_path
+        data:
+          bridge: !secret htpc_bridge_id
+          path: C:\ProgramData\HtpcCompanion\ha\Wake-Display.vbs
+      - delay: { seconds: 10 }
+      - action: system_bridge.open_path
+        data:
+          bridge: !secret htpc_bridge_id
+          path: C:\ProgramData\HtpcCompanion\ha\Ensure-Fullscreen.vbs
+
+  htpc_play_on_tv:
+    alias: Play on TV
+    icon: mdi:controller
+    description: Turns the AV gear on and switches the HTPC to Steam Big Picture.
+    mode: single
+    sequence:
+      - action: rest_command.htpc_unlock_arm
+        continue_on_error: true
+      - action: script.htpc_av_on
+      - action: system_bridge.open_path
+        data:
+          bridge: !secret htpc_bridge_id
+          path: C:\ProgramData\HtpcCompanion\ha\Wake-Display.vbs
+      - action: system_bridge.open_path
+        data:
+          bridge: !secret htpc_bridge_id
+          path: C:\ProgramData\HtpcCompanion\ha\Mode-steam.vbs
+
+  htpc_desktop:
+    alias: HTPC desktop
+    icon: mdi:monitor
+    description: Kiosk off (taskbar back, apps no longer forced on top).
+    mode: single
+    sequence:
+      - action: system_bridge.open_path
+        data:
+          bridge: !secret htpc_bridge_id
+          path: C:\ProgramData\HtpcCompanion\ha\Mode-off.vbs
+
+  # Customize: turn on the TV and AV receiver, select the HTPC input. Example for a TV + Denon:
+  htpc_av_on:
+    alias: HTPC AV on
+    icon: mdi:television
+    mode: single
+    sequence: []
+    #  - if: [{ condition: state, entity_id: media_player.tv, state: "off" }]
+    #    then:
+    #      - action: media_player.turn_on
+    #        target: { entity_id: media_player.tv }
+    #      - wait_template: "{{ is_state('media_player.tv', 'on') }}"
+    #        timeout: "00:00:40"
+    #        continue_on_timeout: true
+    #  - if: [{ condition: state, entity_id: media_player.avr, state: "off" }]
+    #    then:
+    #      - action: media_player.turn_on
+    #        target: { entity_id: media_player.avr }
+    #      - wait_template: "{{ is_state('media_player.avr', 'on') }}"
+    #        timeout: "00:00:30"
+    #        continue_on_timeout: true
+    #  - action: media_player.select_source
+    #    target: { entity_id: media_player.avr }
+    #    data: { source: "HTPC" }
+    #  - action: media_player.select_source
+    #    target: { entity_id: media_player.tv }
+    #    data: { source: "HDMI 3/ARC" }
+
+  # Remote control (keys go to the focused app; the kiosk keeps Plex / Steam focused)
+  htpc_up:
+    alias: HTPC Up
+    icon: mdi:arrow-up
+    sequence: [{ action: system_bridge.send_keypress, data: { bridge: !secret htpc_bridge_id, key: up } }]
+  htpc_down:
+    alias: HTPC Down
+    icon: mdi:arrow-down
+    sequence: [{ action: system_bridge.send_keypress, data: { bridge: !secret htpc_bridge_id, key: down } }]
+  htpc_left:
+    alias: HTPC Left
+    icon: mdi:arrow-left
+    sequence: [{ action: system_bridge.send_keypress, data: { bridge: !secret htpc_bridge_id, key: left } }]
+  htpc_right:
+    alias: HTPC Right
+    icon: mdi:arrow-right
+    sequence: [{ action: system_bridge.send_keypress, data: { bridge: !secret htpc_bridge_id, key: right } }]
+  htpc_enter:
+    alias: HTPC OK
+    icon: mdi:checkbox-blank-circle-outline
+    sequence: [{ action: system_bridge.send_keypress, data: { bridge: !secret htpc_bridge_id, key: enter } }]
+  htpc_back:
+    alias: HTPC Back
+    icon: mdi:keyboard-return
+    sequence: [{ action: system_bridge.send_keypress, data: { bridge: !secret htpc_bridge_id, key: escape } }]
+  htpc_play_pause:
+    alias: HTPC Play/Pause
+    icon: mdi:play-pause
+    # "space" goes to the focused window; media keys (audio_play) go to the Windows media session instead.
+    sequence: [{ action: system_bridge.send_keypress, data: { bridge: !secret htpc_bridge_id, key: space } }]
