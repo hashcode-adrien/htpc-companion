@@ -99,5 +99,5 @@ All logs are in `C:\ProgramData\HtpcCompanion\logs`. The unlock service logs to 
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Third-party software and content: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+[PolyForm Noncommercial 1.0.0](LICENSE): free to use, modify and share for any noncommercial purpose. Commercial use requires a separate licence. Third-party software and content: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 Not affiliated with Plex, Apple, Valve, Denon/Marantz, System Bridge or Aerial.
